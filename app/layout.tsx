@@ -1,0 +1,9 @@
+import type { Metadata } from 'next';
+import './globals.css';
+import Header from './ui/Header';
+import Footer from './ui/Footer';
+import MobileNav from './ui/MobileNav';
+import SocialRail from './ui/SocialRail';
+
+export const metadata: Metadata = { title: 'AYD AI | AI Automation & Training Company', description: 'Learn practical AI, automate work and build real projects with AYD AI. Founded by Ankit Yadav.', metadataBase: new URL('https://aydai.in') };
+export default function RootLayout({children}:{children:React.ReactNode}) { return <html lang="en"><body><Header/><main>{children}</main><Footer/><MobileNav/><SocialRail/></body></html>; }
