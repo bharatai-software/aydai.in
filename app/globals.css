@@ -393,3 +393,45 @@ body:has(.chat-app){background:#212121;color:#ececec;padding-bottom:0}body:has(.
   .social-rail{top:auto;right:10px;bottom:calc(143px + env(safe-area-inset-bottom));transform:none}
   body{padding-bottom:calc(137px + env(safe-area-inset-bottom))}
 }
+
+/* Refined capsule track: five visible destinations rotate through a large center ring. */
+.mobilebar{height:124px;padding:10px clamp(12px,3vw,48px) env(safe-area-inset-bottom);background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible;pointer-events:none}
+.mobilebar .nav-orbit{height:104px;max-width:none;margin:0 auto;overflow:visible;border:2px solid transparent;border-radius:29px;background:linear-gradient(110deg,#111a3b 0%,#25164e 52%,#111a3b 100%) padding-box,linear-gradient(105deg,#00d9ff 0%,#7a54ff 48%,#ffd21d 100%) border-box;box-shadow:0 8px 25px #67185d4a,0 0 19px #df43c558;pointer-events:auto}
+.mobilebar .nav-orbit-item{top:18px;left:calc(50% + var(--orbit-x));min-width:70px;gap:4px;transform:translateX(-50%) scale(.94);transition:left .35s cubic-bezier(.2,.75,.2,1),top .3s cubic-bezier(.2,.75,.2,1),transform .3s cubic-bezier(.2,.75,.2,1);color:#fff}
+.mobilebar .nav-orbit-circle{width:44px;height:44px;border:1px solid #ffffff45;background:radial-gradient(circle at 30% 24%,color-mix(in srgb,var(--node-color,#24c8ec) 86%,white),var(--node-color,#24c8ec) 68%,color-mix(in srgb,var(--node-color,#24c8ec) 65%,#101633));color:#fff;box-shadow:0 3px 9px #05081880,0 0 13px color-mix(in srgb,var(--node-color,#24c8ec) 46%,transparent)}
+.mobilebar .nav-orbit-circle>svg{width:19px;height:19px}
+.mobilebar .nav-orbit-label{position:static;top:auto;max-width:105px;overflow:visible;color:#fff;text-align:center;text-shadow:0 1px 4px #080a18;font-size:10px;font-weight:800;opacity:1}
+.mobilebar .nav-orbit-item.is-active{top:-13px;transform:translateX(-50%) scale(1);z-index:10}
+.mobilebar .nav-orbit-item.is-active .nav-orbit-circle{width:80px;height:80px;border:5px solid transparent;background:linear-gradient(145deg,#142042,#25144e) padding-box,linear-gradient(135deg,#00d8ff 0%,#873cff 42%,#ef2cb8 70%,#ffca20 100%) border-box;color:#fff;box-shadow:0 0 0 2px #ffffff24,0 8px 22px #08091b9c,0 0 24px #ef38c899}
+.mobilebar .nav-orbit-item.is-active .nav-orbit-circle>svg{width:27px;height:27px;transform:none}
+.mobilebar .nav-orbit-item.is-active .nav-orbit-circle.sticky-chatbot img{width:48px;height:48px;transform:none}
+.mobilebar .nav-orbit-item.is-active .nav-orbit-label{position:static;top:auto;max-width:110px;color:#ffe153;text-shadow:0 1px 4px #080a18;font-size:11px}
+@media(min-width:761px){
+  .mobilebar{height:132px;padding:10px clamp(18px,2.4vw,42px) env(safe-area-inset-bottom)}
+  .mobilebar .nav-orbit{height:112px;border-radius:32px}
+  .mobilebar .nav-orbit-item{top:22px;min-width:98px;transform:translateX(-50%)}
+  .mobilebar .nav-orbit-circle{width:47px;height:47px}
+  .mobilebar .nav-orbit-item.is-active{top:-14px}
+  .mobilebar .nav-orbit-item.is-active .nav-orbit-circle{width:88px;height:88px}
+  .mobilebar .nav-orbit-item.is-active .nav-orbit-circle>svg{width:30px;height:30px}
+  .mobilebar .nav-orbit-item.is-active .nav-orbit-circle.sticky-chatbot img{width:54px;height:54px}
+  .mobilebar .nav-orbit-label{font-size:11px}
+  .mobilebar .nav-orbit-item.is-active .nav-orbit-label{font-size:12px}
+  body{padding-bottom:132px}
+  .social-rail{bottom:calc(140px + env(safe-area-inset-bottom))}
+}
+@media(max-width:760px){
+  .mobilebar{height:calc(119px + env(safe-area-inset-bottom));padding:8px 7px env(safe-area-inset-bottom)}
+  .mobilebar .nav-orbit{height:101px;border-radius:25px}
+  .mobilebar .nav-orbit-item{top:22px;min-width:53px;transform:translateX(-50%) scale(.9);gap:3px}
+  .mobilebar .nav-orbit-circle{width:39px;height:39px}
+  .mobilebar .nav-orbit-circle>svg{width:17px;height:17px}
+  .mobilebar .nav-orbit-label{max-width:67px;font-size:8px}
+  .mobilebar .nav-orbit-item.is-active{top:-10px;transform:translateX(-50%) scale(1)}
+  .mobilebar .nav-orbit-item.is-active .nav-orbit-circle{width:72px;height:72px;border-width:4px}
+  .mobilebar .nav-orbit-item.is-active .nav-orbit-circle>svg{width:24px;height:24px}
+  .mobilebar .nav-orbit-item.is-active .nav-orbit-circle.sticky-chatbot img{width:44px;height:44px}
+  .mobilebar .nav-orbit-item.is-active .nav-orbit-label{max-width:78px;font-size:9px}
+  .social-rail{bottom:calc(125px + env(safe-area-inset-bottom))}
+  body{padding-bottom:calc(119px + env(safe-area-inset-bottom))}
+}

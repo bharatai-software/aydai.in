@@ -4,15 +4,15 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useEffect, useRef, useState, type PointerEvent, type KeyboardEvent, type CSSProperties } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { BookOpen, BriefcaseBusiness, CircleHelp, Workflow } from 'lucide-react';
+import { BookOpen, BriefcaseBusiness, CircleHelp, Sparkles, Workflow } from 'lucide-react';
 
 const sections = [
-  { key: 'why-ai', label: 'Why AI', href: '/#why-ai', icon: <Workflow size={19}/> },
-  { key: 'courses', label: 'Courses', href: '/courses', icon: <BookOpen size={19}/> },
-  { key: 'services', label: 'Services', href: '/services', icon: <BriefcaseBusiness size={19}/> },
-  { key: 'automations', label: 'Automations', href: '/automations', icon: <Workflow size={19}/> },
-  { key: 'faqs', label: 'FAQ’s', href: '/#faq', icon: <CircleHelp size={19}/> },
-  { key: 'chat', label: 'Chat', href: '/chat', image: true },
+  { key: 'why-ai', label: 'Why AI', href: '/#why-ai', icon: <Sparkles size={19}/>, color: '#27bfff' },
+  { key: 'courses', label: 'Courses', href: '/courses', icon: <BookOpen size={19}/>, color: '#a847ee' },
+  { key: 'services', label: 'Services', href: '/services', icon: <BriefcaseBusiness size={19}/>, color: '#ffae18' },
+  { key: 'automations', label: 'Automations', href: '/automations', icon: <Workflow size={19}/>, color: '#18c9b9' },
+  { key: 'faqs', label: 'FAQ’s', href: '/#faq', icon: <CircleHelp size={19}/>, color: '#ef4ca7' },
+  { key: 'chat', label: 'Chat', href: '/chat', image: true, color: '#29bfe9' },
 ];
 
 export default function MobileNav() {
@@ -87,16 +87,13 @@ export default function MobileNav() {
     onPointerCancel={onPointerCancel}
     onKeyDown={onKeyDown}
   >
-    <div className="nav-orbit" role="group" aria-label="Drag the curved navigation to change sections">
-      <svg className="nav-orbit-arc" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M 0 90 Q 50 -10 100 90" />
-      </svg>
+    <div className="nav-orbit" role="group" aria-label="Drag the capsule navigation to change sections">
       {sections.map((section, index) => {
         let distance = (index - selected + sections.length) % sections.length;
         if (distance > sections.length / 2) distance -= sections.length;
         const magnitude = Math.abs(distance);
-        const offset = distance * 12;
-        const vertical = magnitude * magnitude * 5;
+        if (magnitude > 2) return null;
+        const offset = distance * 16;
         const active = index === selected;
         return <Link
           key={section.key}
@@ -104,7 +101,7 @@ export default function MobileNav() {
           href={section.href}
           aria-current={active ? 'page' : undefined}
           aria-label={section.label}
-          style={{ '--orbit-x': `${offset}vw`, '--orbit-y': `${vertical}px`, '--orbit-distance': magnitude } as CSSProperties}
+          style={{ '--orbit-x': `${offset}vw`, '--orbit-distance': magnitude, '--node-color': section.color } as CSSProperties}
           onClick={event => {
             if (didDragRef.current) {
               event.preventDefault();
@@ -124,6 +121,5 @@ export default function MobileNav() {
       })}
       <span className="sr-only" aria-live="polite">Selected: {sections[selected].label}</span>
     </div>
-    <div className="nav-orbit-hint" aria-hidden="true"><span/><span/><span/></div>
   </nav>;
 }
