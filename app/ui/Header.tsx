@@ -9,15 +9,14 @@ const slug=(s:string)=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'
 
 export default function Header(){
   const [open,setOpen]=useState(false);
-  const [expanded,setExpanded]=useState<'courses'|'services'|null>(null);
-  const close=()=>{setOpen(false);setExpanded(null)};
+  const close=()=>setOpen(false);
   return <header className={`header${open?' mobile-open':''}`}><div className="nav wrap">
     <Link href="/" className="brand" onClick={close}><img src="/images/Ayd ai logo.png" alt="AYD AI"/></Link>
     <button className="hamb" onClick={()=>setOpen(!open)} aria-label={open?'Close menu':'Open menu'} aria-expanded={open}>{open?<X size={25}/>:<Menu size={25}/>}</button>
     <nav className={open?'links open':'links'} aria-label="Main navigation">
       <Link href="/#why-ai" onClick={close}>Why AI <ArrowUpRight className="mobile-nav-arrow" size={16}/></Link>
-      <div className={`drop ${expanded==='courses'?'expanded':''}`}><button onClick={()=>setExpanded(expanded==='courses'?null:'courses')} aria-expanded={expanded==='courses'}>Courses <ChevronDown size={16}/></button><div className="menu">{courses.map(([n,u])=><Link key={u} href={u} onClick={close}>{n}<ArrowUpRight size={15}/></Link>)}</div></div>
-      <div className={`drop ${expanded==='services'?'expanded':''}`}><button onClick={()=>setExpanded(expanded==='services'?null:'services')} aria-expanded={expanded==='services'}>Services <ChevronDown size={16}/></button><div className="menu service-menu">{services.map(s=><Link key={s} href={'/services/'+slug(s)} onClick={close}>{s}<ArrowUpRight size={15}/></Link>)}</div></div>
+      <div className="drop"><Link className="drop-trigger" href="/courses" onClick={close}>Courses <ChevronDown size={16}/></Link><div className="menu">{courses.map(([n,u])=><Link key={u} href={u} onClick={close}>{n}<ArrowUpRight size={15}/></Link>)}</div></div>
+      <div className="drop"><Link className="drop-trigger" href="/services" onClick={close}>Services <ChevronDown size={16}/></Link><div className="menu service-menu">{services.map(s=><Link key={s} href={'/services/'+slug(s)} onClick={close}>{s}<ArrowUpRight size={15}/></Link>)}</div></div>
       <Link href="/#faq" onClick={close}>FAQ <ArrowUpRight className="mobile-nav-arrow" size={16}/></Link>
       <Link href="/mission" onClick={close}>My Mission <ArrowUpRight className="mobile-nav-arrow" size={16}/></Link>
       <a className="nav-phone" href="tel:+916202018140">+91 62020 18140</a>
