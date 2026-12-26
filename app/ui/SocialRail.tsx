@@ -1,9 +1,9 @@
 import Image from 'next/image';
-import { Facebook, Instagram, Linkedin, X, Youtube } from 'lucide-react';
+import { Facebook, Instagram, Linkedin, Youtube } from 'lucide-react';
 
 const channels=[
   {label:'LinkedIn',href:'https://www.linkedin.com/',kind:'linkedin',icon:<Linkedin size={19}/>},
-  {label:'X',href:'https://x.com/',kind:'x',icon:<X size={19}/>},
+  {label:'X',href:'https://x.com/',kind:'x',icon:<Image src="/images/X social logo.png" alt="" width={30} height={30}/>},
   {label:'YouTube',href:'https://www.youtube.com/channel/UCF0yg4gHPza0-KHLfLtGxew',kind:'youtube',icon:<Youtube size={21}/>},
   {label:'Instagram',href:'https://www.instagram.com/',kind:'instagram',icon:<Instagram size={19}/>},
   {label:'Facebook',href:'https://www.facebook.com/',kind:'facebook',icon:<Facebook size={19}/>},

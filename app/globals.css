@@ -395,15 +395,17 @@ body:has(.chat-app){background:#212121;color:#ececec;padding-bottom:0}body:has(.
 }
 
 /* Floating six-stop carousel, tuned to keep every mobile label in view. */
-.mobilebar{left:0;right:0;bottom:0;transform:none;width:100%;height:126px;padding:10px 0 env(safe-area-inset-bottom);background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible;pointer-events:none}
+.mobilebar{left:50%;right:auto;bottom:0;transform:translateX(-50%);width:100vw;height:126px;padding:10px 0 env(safe-area-inset-bottom);background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible;pointer-events:none}
 .mobilebar .nav-orbit{height:104px;width:100%;max-width:none;margin:0;overflow:visible;border:3px solid transparent;border-bottom:0;border-radius:29px 29px 0 0;background:linear-gradient(105deg,#b512c4 0%,#f0218f 54%,#ff4f70 100%) padding-box,linear-gradient(105deg,#ffd600 0%,#ff8a00 22%,#ff1fa8 48%,#b423ff 72%,#00d5ff 100%) border-box;box-shadow:0 -5px 17px #f0218f52,0 -2px 0 #ffc1e4;pointer-events:auto}
 .mobilebar .nav-orbit:before{content:"";position:absolute;inset:2px 3px auto;height:38%;border-radius:26px 26px 50% 50%;background:linear-gradient(180deg,#ffffff35,#ffffff00);pointer-events:none}
 .mobilebar .nav-orbit-arc{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .mobilebar .nav-orbit-arc path{fill:none;stroke:#fff9;stroke-width:.65;vector-effect:non-scaling-stroke}
-.mobilebar .nav-orbit-item{top:calc(6px + var(--orbit-y));left:calc(50% + var(--orbit-x));min-width:58px;gap:4px;transform:translateX(-50%) scale(.92);transition:left .38s cubic-bezier(.2,.75,.2,1),top .38s cubic-bezier(.2,.75,.2,1),transform .38s cubic-bezier(.2,.75,.2,1);color:#fff}
+.mobilebar .nav-orbit-item{position:absolute;top:calc(6px + var(--orbit-y));left:calc(50% + var(--orbit-x));display:flex;flex:none;width:max-content;min-width:58px;gap:4px;transform:translateX(-50%) scale(.92);transition:left .38s cubic-bezier(.2,.75,.2,1),top .38s cubic-bezier(.2,.75,.2,1),transform .38s cubic-bezier(.2,.75,.2,1);color:#fff}
 .mobilebar .nav-orbit-circle{width:43px;height:43px;border:1px solid #ffffff75;background:radial-gradient(circle at 30% 24%,color-mix(in srgb,var(--node-color,#24c8ec) 86%,white),var(--node-color,#24c8ec) 68%,color-mix(in srgb,var(--node-color,#24c8ec) 65%,#101633));color:#fff;box-shadow:inset 0 2px 5px #ffffff65,0 4px 8px #650c4d55,0 0 11px color-mix(in srgb,var(--node-color,#24c8ec) 55%,transparent)}
 .mobilebar .nav-orbit-circle>svg{width:19px;height:19px}
-.mobilebar .nav-orbit-label{position:static;top:auto;max-width:105px;overflow:visible;color:#fff;text-align:center;text-shadow:0 1px 4px #080a18;font-size:10px;font-weight:800;opacity:1}
+.mobilebar .nav-orbit-label{display:block;position:static;top:auto;width:auto;height:auto;max-width:105px;overflow:visible;color:#fff;text-align:center;text-shadow:0 1px 4px #080a18;font-size:10px;font-weight:800;opacity:1}
+.mobilebar .nav-orbit-item[aria-current="page"]{position:absolute}
+.mobilebar .nav-orbit-item[aria-current="page"]::after{display:none}
 .mobilebar .nav-orbit-item.is-active{top:-14px;transform:translateX(-50%) scale(1);z-index:10}
 .mobilebar .nav-orbit-item.is-active .nav-orbit-circle{width:82px;height:82px;border:5px solid transparent;background:linear-gradient(145deg,#b512c4,#a81085) padding-box,linear-gradient(135deg,#00d8ff 0%,#b423ff 38%,#ff1fa8 70%,#ffd600 100%) border-box;color:#fff;box-shadow:0 0 0 3px #ffffff35,0 9px 22px #8e0a6dc2,0 0 27px #ff2daeb8}
 .mobilebar .nav-orbit-item.is-active .nav-orbit-circle>svg{width:27px;height:27px;transform:none}
@@ -424,7 +426,7 @@ body:has(.chat-app){background:#212121;color:#ececec;padding-bottom:0}body:has(.
   .social-rail{bottom:calc(140px + env(safe-area-inset-bottom))}
 }
 @media(max-width:760px){
-  .mobilebar{left:0;right:0;width:100%;height:calc(119px + env(safe-area-inset-bottom));padding:8px 0 env(safe-area-inset-bottom)}
+  .mobilebar{left:50%;right:auto;width:100vw;height:calc(119px + env(safe-area-inset-bottom));padding:8px 0 env(safe-area-inset-bottom)}
   .mobilebar .nav-orbit{height:101px;border-radius:25px 25px 0 0}
   .mobilebar .nav-orbit-item{top:calc(6px + var(--orbit-y));left:calc(50% + var(--orbit-mobile-x));min-width:48px;transform:translateX(-50%) scale(.9);gap:3px}
   .mobilebar .nav-orbit-circle{width:39px;height:39px}
@@ -443,3 +445,10 @@ body:has(.chat-app){background:#212121;color:#ececec;padding-bottom:0}body:has(.
 @media(max-width:350px){
   .mobilebar .nav-orbit-item:not(.is-active) .nav-orbit-label{font-size:8px;max-width:48px}
 }
+.social-button.x{display:grid;place-items:center;background:#fff;border:1px solid #20202022;color:#111}
+.social-button.x img{width:29px;height:29px;object-fit:contain}
+
+/* Keep the fixed dock aligned to the layout viewport (100vw includes the desktop scrollbar). */
+.mobilebar{left:0;right:0;width:100%;transform:none}
+.mobilebar .nav-orbit{touch-action:pan-y}
+@media(max-width:760px){.mobilebar{left:0;right:0;width:100%;transform:none}}

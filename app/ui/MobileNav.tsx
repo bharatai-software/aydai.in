@@ -66,7 +66,6 @@ export default function MobileNav() {
     if (event.button !== 0) return;
     dragStartRef.current = { x: event.clientX, index: selectedRef.current };
     didDragRef.current = false;
-    event.currentTarget.setPointerCapture(event.pointerId);
   };
   const onPointerMove = (event: PointerEvent<HTMLElement>) => {
     const start = dragStartRef.current;
@@ -106,8 +105,8 @@ export default function MobileNav() {
         let distance = (index - selected + sections.length) % sections.length;
         if (distance > sections.length / 2) distance -= sections.length;
         const magnitude = Math.abs(distance);
-        const offset = distance * 15.2;
-        const mobileOffset = distance * 13.3;
+        const offset = distance * 14;
+        const mobileOffset = distance * 13.5;
         const active = index === selected;
         return <Link
           key={section.key}
