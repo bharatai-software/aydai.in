@@ -61,7 +61,7 @@ export default function MobileNav() {
     const start = dragStartRef.current;
     if (!start) return;
     const distance = event.clientX - start.x;
-    const step = Math.max(38, Math.min(66, event.currentTarget.clientWidth * 0.12));
+    const step = Math.max(38, Math.min(150, event.currentTarget.clientWidth * 0.14));
     const steps = Math.round(-distance / step);
     if (Math.abs(distance) > 12) didDragRef.current = true;
     if (steps) choose(start.index + steps);
@@ -92,8 +92,7 @@ export default function MobileNav() {
         let distance = (index - selected + sections.length) % sections.length;
         if (distance > sections.length / 2) distance -= sections.length;
         const magnitude = Math.abs(distance);
-        if (magnitude > 2) return null;
-        const offset = distance * 16;
+        const offset = distance * 13.2;
         const active = index === selected;
         return <Link
           key={section.key}
