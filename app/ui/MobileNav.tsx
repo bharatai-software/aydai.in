@@ -4,15 +4,16 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useEffect, useRef, useState, type PointerEvent, type KeyboardEvent, type CSSProperties } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { BookOpen, BriefcaseBusiness, CircleHelp, Sparkles, Workflow } from 'lucide-react';
+import { BookOpen, BriefcaseBusiness, CircleHelp, House, Sparkles, Workflow } from 'lucide-react';
 
 const sections = [
+  { key: 'home', label: 'Home', href: '/', icon: <House size={19}/>, color: '#ff5ca8' },
   { key: 'why-ai', label: 'Why AI', href: '/#why-ai', icon: <Sparkles size={19}/>, color: '#27bfff' },
-  { key: 'courses', label: 'Courses', href: '/courses', icon: <BookOpen size={19}/>, color: '#a847ee' },
   { key: 'services', label: 'Services', href: '/services', icon: <BriefcaseBusiness size={19}/>, color: '#ffae18' },
+  { key: 'courses', label: 'Courses', href: '/courses', icon: <BookOpen size={19}/>, color: '#a847ee' },
   { key: 'automations', label: 'Automations', href: '/automations', icon: <Workflow size={19}/>, color: '#18c9b9' },
-  { key: 'faqs', label: 'FAQ’s', href: '/#faq', icon: <CircleHelp size={19}/>, color: '#ef4ca7' },
   { key: 'chat', label: 'Chat', href: '/chat', image: true, color: '#29bfe9' },
+  { key: 'faqs', label: 'FAQ’s', href: '/#faq', icon: <CircleHelp size={19}/>, color: '#ef4ca7' },
 ];
 
 export default function MobileNav() {
@@ -36,7 +37,9 @@ export default function MobileNav() {
     : pathname.startsWith('/services') ? 'services'
       : pathname.startsWith('/automations') ? 'automations'
         : pathname.startsWith('/chat') ? 'chat'
-          : pathname === '/' && homeHash === '#faq' ? 'faqs' : 'why-ai';
+          : pathname.startsWith('/why-ai') ? 'why-ai'
+          : pathname === '/' && homeHash === '#faq' ? 'faqs'
+            : pathname === '/' && homeHash === '#why-ai' ? 'why-ai' : 'home';
   const activeIndex = Math.max(0, sections.findIndex(section => section.key === activeKey));
 
   useEffect(() => {
@@ -71,7 +74,7 @@ export default function MobileNav() {
     const start = dragStartRef.current;
     if (!start) return;
     const distance = event.clientX - start.x;
-    const step = Math.max(38, Math.min(150, event.currentTarget.clientWidth * 0.14));
+    const step = Math.max(42, Math.min(180, event.currentTarget.clientWidth * 0.14));
     const steps = Math.round(-distance / step);
     if (Math.abs(distance) > 12) didDragRef.current = true;
     if (steps) choose(start.index + steps);
@@ -105,14 +108,16 @@ export default function MobileNav() {
         let distance = (index - selected + sections.length) % sections.length;
         if (distance > sections.length / 2) distance -= sections.length;
         const magnitude = Math.abs(distance);
-        const offset = distance * 14;
-        const mobileOffset = distance * 13.5;
+        const offset = distance * 14.2;
+        const mobileOffset = distance * 20;
         const active = index === selected;
+        const mobileHidden = magnitude > 2;
         return <Link
           key={section.key}
-          className={`nav-orbit-item${active ? ' is-active' : ''}`}
+          className={`nav-orbit-item${active ? ' is-active' : ''}${mobileHidden ? ' is-mobile-hidden' : ''}`}
           href={section.href}
           aria-current={active ? 'page' : undefined}
+          tabIndex={0}
           aria-label={section.label}
           style={{ '--orbit-x': `${offset}vw`, '--orbit-mobile-x': `${mobileOffset}vw`, '--orbit-distance': magnitude, '--orbit-y': `${magnitude * magnitude * 2}px`, '--node-color': section.color } as CSSProperties}
           onClick={event => {

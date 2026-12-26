@@ -452,3 +452,8 @@ body:has(.chat-app){background:#212121;color:#ececec;padding-bottom:0}body:has(.
 .mobilebar{left:0;right:0;width:100%;transform:none}
 .mobilebar .nav-orbit{touch-action:pan-y}
 @media(max-width:760px){.mobilebar{left:0;right:0;width:100%;transform:none}}
+.mobilebar .nav-orbit-item{left:calc(50% + var(--orbit-x));}
+@media(max-width:760px){
+  .mobilebar .nav-orbit-item{left:calc(50% + var(--orbit-mobile-x))}
+  .mobilebar .nav-orbit-item.is-mobile-hidden{opacity:0;visibility:hidden;pointer-events:none}
+}
