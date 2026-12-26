@@ -23,6 +23,7 @@ export default function MobileNav() {
   const selectedRef = useRef(0);
   const dragStartRef = useRef<{ x: number; index: number } | null>(null);
   const didDragRef = useRef(false);
+  const navigationTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const syncHash = () => setHomeHash(window.location.hash);
@@ -43,13 +44,23 @@ export default function MobileNav() {
     setSelected(activeIndex);
   }, [activeIndex]);
 
+  useEffect(() => () => {
+    if (navigationTimerRef.current) clearTimeout(navigationTimerRef.current);
+  }, []);
+
   const choose = (index: number) => {
     const wrapped = (index + sections.length) % sections.length;
     selectedRef.current = wrapped;
     setSelected(wrapped);
     return wrapped;
   };
-  const navigateToSelection = () => router.push(sections[selectedRef.current].href);
+  const navigateToSelection = (delay = 0) => {
+    if (navigationTimerRef.current) clearTimeout(navigationTimerRef.current);
+    navigationTimerRef.current = setTimeout(() => {
+      router.push(sections[selectedRef.current].href);
+      navigationTimerRef.current = null;
+    }, delay);
+  };
 
   const onPointerDown = (event: PointerEvent<HTMLElement>) => {
     if (event.button !== 0) return;
@@ -67,7 +78,7 @@ export default function MobileNav() {
     if (steps) choose(start.index + steps);
   };
   const onPointerUp = () => {
-    if (dragStartRef.current && didDragRef.current) navigateToSelection();
+    if (dragStartRef.current && didDragRef.current) navigateToSelection(380);
     dragStartRef.current = null;
   };
   const onPointerCancel = () => { dragStartRef.current = null; };
@@ -75,7 +86,7 @@ export default function MobileNav() {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
     choose(selectedRef.current + (event.key === 'ArrowRight' ? 1 : -1));
-    navigateToSelection();
+    navigateToSelection(380);
   };
 
   return <nav
@@ -87,7 +98,10 @@ export default function MobileNav() {
     onPointerCancel={onPointerCancel}
     onKeyDown={onKeyDown}
   >
-    <div className="nav-orbit" role="group" aria-label="Drag the capsule navigation to change sections">
+    <div className="nav-orbit" role="group" aria-label="Circular section carousel; click or swipe to rotate">
+      <svg className="nav-orbit-arc" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M 4 45 Q 50 9 96 45" />
+      </svg>
       {sections.map((section, index) => {
         let distance = (index - selected + sections.length) % sections.length;
         if (distance > sections.length / 2) distance -= sections.length;
@@ -100,14 +114,15 @@ export default function MobileNav() {
           href={section.href}
           aria-current={active ? 'page' : undefined}
           aria-label={section.label}
-          style={{ '--orbit-x': `${offset}vw`, '--orbit-distance': magnitude, '--node-color': section.color } as CSSProperties}
+          style={{ '--orbit-x': `${offset}vw`, '--orbit-distance': magnitude, '--orbit-y': `${magnitude * magnitude * 2}px`, '--node-color': section.color } as CSSProperties}
           onClick={event => {
+            event.preventDefault();
             if (didDragRef.current) {
-              event.preventDefault();
               didDragRef.current = false;
               return;
             }
             choose(index);
+            navigateToSelection(380);
           }}
         >
           <span className={`nav-orbit-circle${section.image ? ' sticky-chatbot' : ''}`}>
