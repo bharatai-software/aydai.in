@@ -16,7 +16,7 @@ const sections = [
   { key: 'faqs', label: 'FAQ’s', href: '/#faq', icon: <CircleHelp size={19}/>, color: '#ef4ca7' },
 ];
 
-export default function MobileNav() {
+export default function StickyFooterNav() {
   const pathname = usePathname();
   const router = useRouter();
   const [homeHash, setHomeHash] = useState('');
