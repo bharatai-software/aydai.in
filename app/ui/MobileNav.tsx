@@ -106,7 +106,8 @@ export default function MobileNav() {
         let distance = (index - selected + sections.length) % sections.length;
         if (distance > sections.length / 2) distance -= sections.length;
         const magnitude = Math.abs(distance);
-        const offset = distance * 13.2;
+        const offset = distance * 15.2;
+        const mobileOffset = distance * 13.3;
         const active = index === selected;
         return <Link
           key={section.key}
@@ -114,7 +115,7 @@ export default function MobileNav() {
           href={section.href}
           aria-current={active ? 'page' : undefined}
           aria-label={section.label}
-          style={{ '--orbit-x': `${offset}vw`, '--orbit-distance': magnitude, '--orbit-y': `${magnitude * magnitude * 2}px`, '--node-color': section.color } as CSSProperties}
+          style={{ '--orbit-x': `${offset}vw`, '--orbit-mobile-x': `${mobileOffset}vw`, '--orbit-distance': magnitude, '--orbit-y': `${magnitude * magnitude * 2}px`, '--node-color': section.color } as CSSProperties}
           onClick={event => {
             event.preventDefault();
             if (didDragRef.current) {

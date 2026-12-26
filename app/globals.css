@@ -395,8 +395,8 @@ body:has(.chat-app){background:#212121;color:#ececec;padding-bottom:0}body:has(.
 }
 
 /* Floating six-stop carousel, tuned to keep every mobile label in view. */
-.mobilebar{left:50%;right:auto;bottom:0;transform:translateX(-50%);width:min(980px,calc(100vw - 28px));height:126px;padding:10px 0 env(safe-area-inset-bottom);background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible;pointer-events:none}
-.mobilebar .nav-orbit{height:104px;max-width:none;margin:0 auto;overflow:visible;border:3px solid transparent;border-radius:30px;background:linear-gradient(105deg,#b512c4 0%,#f0218f 54%,#ff4f70 100%) padding-box,linear-gradient(105deg,#ffd600 0%,#ff8a00 22%,#ff1fa8 48%,#b423ff 72%,#00d5ff 100%) border-box;box-shadow:0 8px 0 #76105f,0 13px 28px #63084d55,0 0 24px #f0218f60;pointer-events:auto}
+.mobilebar{left:0;right:0;bottom:0;transform:none;width:100%;height:126px;padding:10px 0 env(safe-area-inset-bottom);background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible;pointer-events:none}
+.mobilebar .nav-orbit{height:104px;width:100%;max-width:none;margin:0;overflow:visible;border:3px solid transparent;border-bottom:0;border-radius:29px 29px 0 0;background:linear-gradient(105deg,#b512c4 0%,#f0218f 54%,#ff4f70 100%) padding-box,linear-gradient(105deg,#ffd600 0%,#ff8a00 22%,#ff1fa8 48%,#b423ff 72%,#00d5ff 100%) border-box;box-shadow:0 -5px 17px #f0218f52,0 -2px 0 #ffc1e4;pointer-events:auto}
 .mobilebar .nav-orbit:before{content:"";position:absolute;inset:2px 3px auto;height:38%;border-radius:26px 26px 50% 50%;background:linear-gradient(180deg,#ffffff35,#ffffff00);pointer-events:none}
 .mobilebar .nav-orbit-arc{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .mobilebar .nav-orbit-arc path{fill:none;stroke:#fff9;stroke-width:.65;vector-effect:non-scaling-stroke}
@@ -411,7 +411,7 @@ body:has(.chat-app){background:#212121;color:#ececec;padding-bottom:0}body:has(.
 .mobilebar .nav-orbit-item.is-active .nav-orbit-label{position:static;top:auto;max-width:110px;color:#ffe153;text-shadow:0 1px 4px #080a18;font-size:11px}
 @media(min-width:761px){
   .mobilebar{height:132px;padding:10px 0 env(safe-area-inset-bottom)}
-  .mobilebar .nav-orbit{height:112px;border-radius:32px}
+  .mobilebar .nav-orbit{height:112px;border-radius:32px 32px 0 0}
   .mobilebar .nav-orbit-item{top:22px;min-width:98px;transform:translateX(-50%)}
   .mobilebar .nav-orbit-circle{width:47px;height:47px}
   .mobilebar .nav-orbit-item.is-active{top:-14px}
@@ -424,9 +424,9 @@ body:has(.chat-app){background:#212121;color:#ececec;padding-bottom:0}body:has(.
   .social-rail{bottom:calc(140px + env(safe-area-inset-bottom))}
 }
 @media(max-width:760px){
-  .mobilebar{left:50%;right:auto;width:calc(100vw - 12px);height:calc(119px + env(safe-area-inset-bottom));padding:8px 0 env(safe-area-inset-bottom)}
-  .mobilebar .nav-orbit{height:101px;border-radius:25px}
-  .mobilebar .nav-orbit-item{top:calc(6px + var(--orbit-y));min-width:48px;transform:translateX(-50%) scale(.9);gap:3px}
+  .mobilebar{left:0;right:0;width:100%;height:calc(119px + env(safe-area-inset-bottom));padding:8px 0 env(safe-area-inset-bottom)}
+  .mobilebar .nav-orbit{height:101px;border-radius:25px 25px 0 0}
+  .mobilebar .nav-orbit-item{top:calc(6px + var(--orbit-y));left:calc(50% + var(--orbit-mobile-x));min-width:48px;transform:translateX(-50%) scale(.9);gap:3px}
   .mobilebar .nav-orbit-circle{width:39px;height:39px}
   .mobilebar .nav-orbit-circle>svg{width:17px;height:17px}
   .mobilebar .nav-orbit-label{max-width:60px;font-size:9px;letter-spacing:-.025em}
@@ -435,6 +435,11 @@ body:has(.chat-app){background:#212121;color:#ececec;padding-bottom:0}body:has(.
   .mobilebar .nav-orbit-item.is-active .nav-orbit-circle>svg{width:24px;height:24px}
   .mobilebar .nav-orbit-item.is-active .nav-orbit-circle.sticky-chatbot img{width:44px;height:44px}
   .mobilebar .nav-orbit-item.is-active .nav-orbit-label{max-width:78px;font-size:11px}
+  .mobilebar .nav-orbit-item:not(.is-active) .nav-orbit-label{max-width:52px;font-size:9px}
+  .mobilebar .nav-orbit-item.is-active .nav-orbit-label{max-width:78px;font-size:11px}
   .social-rail{bottom:calc(125px + env(safe-area-inset-bottom))}
   body{padding-bottom:calc(119px + env(safe-area-inset-bottom))}
+}
+@media(max-width:350px){
+  .mobilebar .nav-orbit-item:not(.is-active) .nav-orbit-label{font-size:8px;max-width:48px}
 }
