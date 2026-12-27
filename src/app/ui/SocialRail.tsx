@@ -12,7 +12,7 @@ const channels=[
   {label:'Facebook',href:'https://www.facebook.com/',kind:'facebook',icon:<Facebook size={20}/>},
 ];
 
-const whatsapp={label:'WhatsApp',href:'https://wa.me/916202018140',icon:<Image src="/images/WhatsApp logo.png" alt="" width={21} height={21}/>};
+const whatsapp={label:'WhatsApp',href:'https://wa.me/916202018140',icon:<Image src="/images/WhatsApp logo.png" alt="" width={34} height={34}/>};
 
 export default function SocialRail(){
   const [collapsed,setCollapsed]=useState(false);
@@ -22,7 +22,7 @@ export default function SocialRail(){
         {channels.map(({label,href,kind,icon})=><a key={kind} className={`social-button ${kind}`} href={href} aria-label={label} title={label} target="_blank" rel="noreferrer" tabIndex={collapsed?-1:0}>{icon}</a>)}
       </div>
       <button className="social-rail-toggle" onClick={()=>setCollapsed(!collapsed)} aria-label={collapsed?'Expand social links':'Collapse social links'} aria-expanded={!collapsed}>
-        {collapsed?<ChevronLeft size={17}/>:<ChevronRight size={17}/>}
+        {collapsed?<ChevronLeft size={20} strokeWidth={3}/>:<ChevronRight size={20} strokeWidth={3}/>}
       </button>
     </aside>
     <a className="social-button whatsapp social-whatsapp-float" href={whatsapp.href} aria-label={whatsapp.label} title={whatsapp.label} target="_blank" rel="noreferrer">{whatsapp.icon}</a>

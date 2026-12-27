@@ -592,3 +592,13 @@ body:has(.chat-app){background:#212121;color:#ececec;padding-bottom:0}body:has(.
   .mobilebar .nav-orbit-item.is-active .nav-orbit-circle{border:4px solid color-mix(in srgb,var(--node-color) 70%,white);background:var(--node-color);box-shadow:inset 0 3px 5px #ffffff95,inset 0 -7px 13px #09040f6e,0 0 0 4px #ffffff12,0 14px 28px #07020d9c,0 0 30px color-mix(in srgb,var(--node-color) 42%,transparent);}
   .mobilebar .nav-orbit-label,.mobilebar .nav-orbit-item.is-active .nav-orbit-label{color:var(--node-color);text-shadow:0 2px 4px #08030d;}
 }
+
+/* Keep only the social glyphs inside a narrow shared rail and dock WhatsApp beneath it. */
+.social-rail{top:auto;right:0;bottom:calc(162px + env(safe-area-inset-bottom));transform:none;gap:0;width:max-content;padding:4px 2px;border-radius:12px 0 0 12px;}
+.social-rail-items{gap:3px;}
+.social-rail .social-button{width:38px;height:38px;border:0;background:transparent;box-shadow:none;border-radius:0;color:#272236;}
+.social-rail .social-button:hover{transform:scale(1.08);background:transparent;box-shadow:none;filter:drop-shadow(0 2px 4px #37204425);}
+.social-rail.is-collapsed{transform:translateX(calc(100% - 12px));}
+.social-rail-toggle{left:-16px;width:16px;height:32px;border-radius:0;background:#111019;}
+.social-whatsapp-float{right:10px;bottom:calc(98px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:17px;}
+.social-button.social-whatsapp-float img{width:34px;height:34px;object-fit:contain;}
