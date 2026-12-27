@@ -1,13 +1,30 @@
+'use client';
+
 import Image from 'next/image';
-import { Facebook, Instagram, Linkedin, Youtube } from 'lucide-react';
+import { useState } from 'react';
+import { ChevronLeft, ChevronRight, Facebook, Instagram, Linkedin, Youtube } from 'lucide-react';
 
 const channels=[
-  {label:'LinkedIn',href:'https://www.linkedin.com/',kind:'linkedin',icon:<Linkedin size={19}/>},
-  {label:'X',href:'https://x.com/',kind:'x',icon:<Image src="/images/X social logo.png" alt="" width={30} height={30}/>},
+  {label:'LinkedIn',href:'https://www.linkedin.com/',kind:'linkedin',icon:<Linkedin size={20}/>},
+  {label:'X',href:'https://x.com/',kind:'x',icon:<Image src="/images/X social logo.png" alt="" width={21} height={21}/>},
   {label:'YouTube',href:'https://www.youtube.com/channel/UCF0yg4gHPza0-KHLfLtGxew',kind:'youtube',icon:<Youtube size={21}/>},
-  {label:'Instagram',href:'https://www.instagram.com/',kind:'instagram',icon:<Instagram size={19}/>},
-  {label:'Facebook',href:'https://www.facebook.com/',kind:'facebook',icon:<Facebook size={19}/>},
-  {label:'WhatsApp',href:'https://wa.me/916202018140',kind:'whatsapp',icon:<Image src="/images/WhatsApp logo.png" alt="" width={34} height={34}/>},
+  {label:'Instagram',href:'https://www.instagram.com/',kind:'instagram',icon:<Instagram size={20}/>},
+  {label:'Facebook',href:'https://www.facebook.com/',kind:'facebook',icon:<Facebook size={20}/>},
 ];
 
-export default function SocialRail(){return <aside className="social-rail" aria-label="Connect with AYD AI">{channels.map(({label,href,kind,icon})=><a key={kind} className={`social-button ${kind}`} href={href} aria-label={label} title={label} target={['youtube','linkedin','x','instagram','facebook','whatsapp'].includes(kind)?'_blank':undefined} rel={['youtube','linkedin','x','instagram','facebook','whatsapp'].includes(kind)?'noreferrer':undefined}>{icon}</a>)}</aside>}
+const whatsapp={label:'WhatsApp',href:'https://wa.me/916202018140',icon:<Image src="/images/WhatsApp logo.png" alt="" width={21} height={21}/>};
+
+export default function SocialRail(){
+  const [collapsed,setCollapsed]=useState(false);
+  return <>
+    <aside className={`social-rail${collapsed?' is-collapsed':''}`} aria-label="Social links">
+      <div className="social-rail-items" aria-hidden={collapsed}>
+        {channels.map(({label,href,kind,icon})=><a key={kind} className={`social-button ${kind}`} href={href} aria-label={label} title={label} target="_blank" rel="noreferrer" tabIndex={collapsed?-1:0}>{icon}</a>)}
+      </div>
+      <button className="social-rail-toggle" onClick={()=>setCollapsed(!collapsed)} aria-label={collapsed?'Expand social links':'Collapse social links'} aria-expanded={!collapsed}>
+        {collapsed?<ChevronLeft size={17}/>:<ChevronRight size={17}/>}
+      </button>
+    </aside>
+    <a className="social-button whatsapp social-whatsapp-float" href={whatsapp.href} aria-label={whatsapp.label} title={whatsapp.label} target="_blank" rel="noreferrer">{whatsapp.icon}</a>
+  </>;
+}
