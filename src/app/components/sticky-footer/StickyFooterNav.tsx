@@ -101,9 +101,6 @@ export default function StickyFooterNav() {
     onKeyDown={onKeyDown}
   >
     <div className="nav-orbit" role="group" aria-label="Circular section carousel; click or swipe to rotate">
-      <svg className="nav-orbit-arc" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M 4 45 Q 50 9 96 45" />
-      </svg>
       {sections.map((section, index) => {
         let distance = (index - selected + sections.length) % sections.length;
         if (distance > sections.length / 2) distance -= sections.length;
@@ -138,7 +135,6 @@ export default function StickyFooterNav() {
           <span className="nav-orbit-label">{section.label}</span>
         </Link>;
       })}
-      <span className="sr-only" aria-live="polite">Selected: {sections[selected].label}</span>
     </div>
   </nav>;
 }

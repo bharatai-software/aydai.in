@@ -457,3 +457,19 @@ body:has(.chat-app){background:#212121;color:#ececec;padding-bottom:0}body:has(.
   .mobilebar .nav-orbit-item{left:calc(50% + var(--orbit-mobile-x))}
   .mobilebar .nav-orbit-item.is-mobile-hidden{opacity:0;visibility:hidden;pointer-events:none}
 }
+
+/* Compact mobile dock: square base, larger side stops, and a smaller raised center. */
+@media(max-width:760px){
+  .mobilebar{height:calc(90px + env(safe-area-inset-bottom));padding:0;}
+  .mobilebar .nav-orbit{height:calc(90px + env(safe-area-inset-bottom));border-radius:0;}
+  .mobilebar .nav-orbit-item{top:calc(6px + var(--orbit-y));}
+  .mobilebar .nav-orbit-circle{width:44px;height:44px;}
+  .mobilebar .nav-orbit-item.is-active{top:-30px;}
+  .mobilebar .nav-orbit-item.is-active .nav-orbit-circle{width:66px;height:66px;}
+  .mobilebar .nav-orbit-item.is-active .nav-orbit-circle>svg{width:23px;height:23px;}
+  .mobilebar .nav-orbit-item.is-active .nav-orbit-circle.sticky-chatbot img{width:42px;height:42px;}
+  .mobilebar .nav-orbit-item:not(.is-active) .nav-orbit-label{max-width:56px;font-size:10px;}
+  .mobilebar .nav-orbit-item.is-active .nav-orbit-label{max-width:72px;font-size:10px;}
+  .social-rail{bottom:calc(96px + env(safe-area-inset-bottom));}
+  body{padding-bottom:calc(90px + env(safe-area-inset-bottom));}
+}

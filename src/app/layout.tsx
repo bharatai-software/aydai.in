@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import Header from './ui/Header';
 import Footer from './ui/Footer';
-import StickyFooterNav from '../components/sticky-footer/StickyFooterNav';
+import StickyFooterNav from './components/sticky-footer/StickyFooterNav';
 import SocialRail from './ui/SocialRail';
 import { Analytics } from '@vercel/analytics/next';
 
