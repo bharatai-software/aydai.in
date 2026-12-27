@@ -2,29 +2,29 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { useEffect, useRef, useState, type PointerEvent, type KeyboardEvent, type CSSProperties } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react';
+import { usePathname } from 'next/navigation';
 import { BookOpen, BriefcaseBusiness, CircleHelp, House, Sparkles, Workflow } from 'lucide-react';
 
 const sections = [
-  { key: 'home', label: 'Home', href: '/', icon: <House size={19}/>, color: '#ff5ca8' },
-  { key: 'why-ai', label: 'Why AI', href: '/#why-ai', icon: <Sparkles size={19}/>, color: '#27bfff' },
-  { key: 'services', label: 'Services', href: '/services', icon: <BriefcaseBusiness size={19}/>, color: '#ffae18' },
-  { key: 'courses', label: 'Courses', href: '/courses', icon: <BookOpen size={19}/>, color: '#a847ee' },
-  { key: 'automations', label: 'Automations', href: '/automations', icon: <Workflow size={19}/>, color: '#18c9b9' },
-  { key: 'chat', label: 'Chat', href: '/chat', image: true, color: '#29bfe9' },
-  { key: 'faqs', label: 'FAQ’s', href: '/#faq', icon: <CircleHelp size={19}/>, color: '#ef4ca7' },
+  { key: 'home', label: 'Home', href: '/', icon: <House size={23}/>, color: '#f037bd' },
+  { key: 'why-ai', label: 'Why AI', href: '/#why-ai', icon: <Sparkles size={23}/>, color: '#55dde5' },
+  { key: 'services', label: 'Services', href: '/services', icon: <BriefcaseBusiness size={23}/>, color: '#26ae7e' },
+  { key: 'courses', label: 'Courses', href: '/courses', icon: <BookOpen size={23}/>, color: '#7138b9' },
+  { key: 'automations', label: 'Automations', href: '/automations', icon: <Workflow size={23}/>, color: '#ffc247' },
+  { key: 'chat', label: 'Chat', href: '/chat', image: true, color: '#cbb3ff' },
+  { key: 'faqs', label: 'FAQs', href: '/#faq', icon: <CircleHelp size={23}/>, color: '#6e2db8' },
 ];
+
+const CENTERABLE = ['services', 'courses', 'automations'];
+const MAX_WINDOW_START = sections.length - 5;
 
 export default function StickyFooterNav() {
   const pathname = usePathname();
-  const router = useRouter();
   const [homeHash, setHomeHash] = useState('');
-  const [selected, setSelected] = useState(0);
-  const selectedRef = useRef(0);
-  const dragStartRef = useRef<{ x: number; index: number } | null>(null);
-  const didDragRef = useRef(false);
-  const navigationTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [windowStart, setWindowStart] = useState(1);
+  const pointerStartRef = useRef<{ x: number; y: number } | null>(null);
+  const didSwipeRef = useRef(false);
 
   useEffect(() => {
     const syncHash = () => setHomeHash(window.location.hash);
@@ -38,103 +38,85 @@ export default function StickyFooterNav() {
       : pathname.startsWith('/automations') ? 'automations'
         : pathname.startsWith('/chat') ? 'chat'
           : pathname.startsWith('/why-ai') ? 'why-ai'
-          : pathname === '/' && homeHash === '#faq' ? 'faqs'
-            : pathname === '/' && homeHash === '#why-ai' ? 'why-ai' : 'home';
-  const activeIndex = Math.max(0, sections.findIndex(section => section.key === activeKey));
+            : pathname === '/' && homeHash === '#faq' ? 'faqs'
+              : pathname === '/' && homeHash === '#why-ai' ? 'why-ai' : 'home';
+  const activeIndex = sections.findIndex(section => section.key === activeKey);
 
   useEffect(() => {
-    selectedRef.current = activeIndex;
-    setSelected(activeIndex);
-  }, [activeIndex]);
-
-  useEffect(() => () => {
-    if (navigationTimerRef.current) clearTimeout(navigationTimerRef.current);
-  }, []);
-
-  const choose = (index: number) => {
-    const wrapped = (index + sections.length) % sections.length;
-    selectedRef.current = wrapped;
-    setSelected(wrapped);
-    return wrapped;
-  };
-  const navigateToSelection = (delay = 0) => {
-    if (navigationTimerRef.current) clearTimeout(navigationTimerRef.current);
-    navigationTimerRef.current = setTimeout(() => {
-      router.push(sections[selectedRef.current].href);
-      navigationTimerRef.current = null;
-    }, delay);
-  };
+    if (CENTERABLE.includes(activeKey)) {
+      setWindowStart(Math.max(0, Math.min(MAX_WINDOW_START, activeIndex - 2)));
+    }
+  }, [activeIndex, activeKey]);
 
   const onPointerDown = (event: PointerEvent<HTMLElement>) => {
     if (event.button !== 0) return;
-    dragStartRef.current = { x: event.clientX, index: selectedRef.current };
-    didDragRef.current = false;
+    pointerStartRef.current = { x: event.clientX, y: event.clientY };
+    didSwipeRef.current = false;
   };
-  const onPointerMove = (event: PointerEvent<HTMLElement>) => {
-    const start = dragStartRef.current;
+
+  const onPointerUp = (event: PointerEvent<HTMLElement>) => {
+    const start = pointerStartRef.current;
+    pointerStartRef.current = null;
     if (!start) return;
-    const distance = event.clientX - start.x;
-    const step = Math.max(42, Math.min(180, event.currentTarget.clientWidth * 0.14));
-    const steps = Math.round(-distance / step);
-    if (Math.abs(distance) > 12) didDragRef.current = true;
-    if (steps) choose(start.index + steps);
+    const distanceX = event.clientX - start.x;
+    const distanceY = event.clientY - start.y;
+    if (Math.abs(distanceX) < 24 || Math.abs(distanceX) < Math.abs(distanceY)) return;
+    didSwipeRef.current = true;
+    setWindowStart(current => Math.max(0, Math.min(MAX_WINDOW_START, current + (distanceX < 0 ? 1 : -1))));
+    window.setTimeout(() => { didSwipeRef.current = false; }, 250);
   };
-  const onPointerUp = () => {
-    if (dragStartRef.current && didDragRef.current) navigateToSelection(380);
-    dragStartRef.current = null;
+
+  const onClickCapture = (event: MouseEvent<HTMLElement>) => {
+    if (!didSwipeRef.current) return;
+    event.preventDefault();
+    event.stopPropagation();
+    didSwipeRef.current = false;
   };
-  const onPointerCancel = () => { dragStartRef.current = null; };
+
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
-    choose(selectedRef.current + (event.key === 'ArrowRight' ? 1 : -1));
-    navigateToSelection(380);
+    setWindowStart(current => Math.max(0, Math.min(MAX_WINDOW_START, current + (event.key === 'ArrowRight' ? 1 : -1))));
   };
 
   return <nav
     className="mobilebar"
-    aria-label="Section navigation carousel"
+    aria-label="Page navigation"
     onPointerDown={onPointerDown}
-    onPointerMove={onPointerMove}
     onPointerUp={onPointerUp}
-    onPointerCancel={onPointerCancel}
+    onPointerCancel={() => { pointerStartRef.current = null; }}
+    onClickCapture={onClickCapture}
     onKeyDown={onKeyDown}
   >
-    <div className="nav-orbit" role="group" aria-label="Circular section carousel; click or swipe to rotate">
-      {sections.map((section, index) => {
-        let distance = (index - selected + sections.length) % sections.length;
-        if (distance > sections.length / 2) distance -= sections.length;
-        const magnitude = Math.abs(distance);
-        const offset = distance * 14.2;
-        const mobileOffset = distance * 20;
-        const active = index === selected;
-        const mobileHidden = magnitude > 2;
-        return <Link
-          key={section.key}
-          className={`nav-orbit-item${active ? ' is-active' : ''}${mobileHidden ? ' is-mobile-hidden' : ''}`}
-          href={section.href}
-          aria-current={active ? 'page' : undefined}
-          tabIndex={0}
-          aria-label={section.label}
-          style={{ '--orbit-x': `${offset}vw`, '--orbit-mobile-x': `${mobileOffset}vw`, '--orbit-distance': magnitude, '--orbit-y': `${magnitude * magnitude * 2}px`, '--node-color': section.color } as CSSProperties}
-          onClick={event => {
-            event.preventDefault();
-            if (didDragRef.current) {
-              didDragRef.current = false;
-              return;
-            }
-            choose(index);
-            navigateToSelection(380);
-          }}
-        >
-          <span className={`nav-orbit-circle${section.image ? ' sticky-chatbot' : ''}`}>
-            {section.image
-              ? <Image src="/images/WhatsApp Image 2026-12-17 at 8.03.32 PM-Photoroom.png" alt="" width={34} height={34}/>
-              : section.icon}
-          </span>
-          <span className="nav-orbit-label">{section.label}</span>
-        </Link>;
-      })}
+    <div className="dock-window" role="group" aria-label="Swipe sideways to reveal all seven sections">
+      <div className="dock-track" style={{ transform: `translateX(-${windowStart * 100 / sections.length}%)` }}>
+        {sections.map((section, index) => {
+          const active = index === activeIndex;
+          const visible = index >= windowStart && index < windowStart + 5;
+          return <Link
+            key={section.key}
+            className={`dock-item${active ? ' is-current' : ''}`}
+            href={section.href}
+            aria-current={active ? 'page' : undefined}
+            aria-hidden={!visible}
+            tabIndex={visible ? 0 : -1}
+            aria-label={section.label}
+            style={{ '--node-color': section.color } as CSSProperties}
+            onClick={() => {
+              if (CENTERABLE.includes(section.key)) {
+                setWindowStart(Math.max(0, Math.min(MAX_WINDOW_START, index - 2)));
+              }
+            }}
+          >
+            <span className={`dock-icon${section.image ? ' chatbot-icon' : ''}`}>
+              {section.image
+                ? <Image src="/images/WhatsApp Image 2026-12-17 at 8.03.32 PM-Photoroom.png" alt="" width={46} height={46}/>
+                : section.icon}
+            </span>
+            <span className="dock-label">{section.label}</span>
+          </Link>;
+        })}
+      </div>
     </div>
   </nav>;
 }
