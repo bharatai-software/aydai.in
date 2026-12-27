@@ -18,8 +18,8 @@ export default function SocialRail(){
   const [collapsed,setCollapsed]=useState(false);
   return <>
     <aside className={`social-rail${collapsed?' is-collapsed':''}`} aria-label="Social links">
-      <div className="social-rail-items" aria-hidden={collapsed}>
-        {channels.map(({label,href,kind,icon})=><a key={kind} className={`social-button ${kind}`} href={href} aria-label={label} title={label} target="_blank" rel="noreferrer" tabIndex={collapsed?-1:0}>{icon}</a>)}
+      <div className="social-rail-items">
+        {channels.map(({label,href,kind,icon})=><a key={kind} className={`social-button ${kind}`} href={href} aria-label={label} title={label} target="_blank" rel="noreferrer" tabIndex={collapsed&&kind!=='facebook'?-1:0} aria-hidden={collapsed&&kind!=='facebook'}>{icon}</a>)}
       </div>
       <button className="social-rail-toggle" onClick={()=>setCollapsed(!collapsed)} aria-label={collapsed?'Expand social links':'Collapse social links'} aria-expanded={!collapsed}>
         {collapsed?<ChevronLeft size={20} strokeWidth={3}/>:<ChevronRight size={20} strokeWidth={3}/>}
