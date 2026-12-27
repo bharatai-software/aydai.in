@@ -4,42 +4,30 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useEffect, useRef, useState, type PointerEvent, type KeyboardEvent, type CSSProperties } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { BookOpen, BriefcaseBusiness, CircleHelp, House, Sparkles, Workflow } from 'lucide-react';
+import { BookOpen, BriefcaseBusiness, Sparkles, Workflow } from 'lucide-react';
 
 const sections = [
-  { key: 'home', label: 'Home', href: '/', icon: <House size={19}/>, color: '#c32a8e' },
   { key: 'why-ai', label: 'Why AI', href: '/#why-ai', icon: <Sparkles size={19}/>, color: '#16899b' },
   { key: 'services', label: 'Services', href: '/services', icon: <BriefcaseBusiness size={19}/>, color: '#17835f' },
   { key: 'courses', label: 'Courses', href: '/courses', icon: <BookOpen size={19}/>, color: '#7138b9' },
   { key: 'automations', label: 'Automations', href: '/automations', icon: <Workflow size={19}/>, color: '#9b6500' },
   { key: 'chat', label: 'Chat', href: '/chat', image: true, color: '#7950ad' },
-  { key: 'faqs', label: 'FAQs', href: '/#faq', icon: <CircleHelp size={19}/>, color: '#6e2db8' },
 ];
 
 export default function StickyFooterNav() {
   const pathname = usePathname();
   const router = useRouter();
-  const [homeHash, setHomeHash] = useState('');
-  const [selected, setSelected] = useState(0);
-  const selectedRef = useRef(0);
+  const [selected, setSelected] = useState(2);
+  const selectedRef = useRef(2);
   const dragStartRef = useRef<{ x: number; index: number } | null>(null);
   const didDragRef = useRef(false);
   const navigationTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(() => {
-    const syncHash = () => setHomeHash(window.location.hash);
-    syncHash();
-    window.addEventListener('hashchange', syncHash);
-    return () => window.removeEventListener('hashchange', syncHash);
-  }, [pathname]);
-
-  const activeKey = pathname.startsWith('/courses') ? 'courses'
-    : pathname.startsWith('/services') ? 'services'
-      : pathname.startsWith('/automations') ? 'automations'
-        : pathname.startsWith('/chat') ? 'chat'
-          : pathname.startsWith('/why-ai') ? 'why-ai'
-            : pathname === '/' && homeHash === '#faq' ? 'faqs'
-              : pathname === '/' && homeHash === '#why-ai' ? 'why-ai' : 'home';
+  const activeKey = pathname.startsWith('/services') ? 'services'
+    : pathname.startsWith('/automations') ? 'automations'
+      : pathname.startsWith('/chat') ? 'chat'
+        : pathname.startsWith('/why-ai') ? 'why-ai'
+          : 'courses';
   const activeIndex = Math.max(0, sections.findIndex(section => section.key === activeKey));
 
   useEffect(() => {

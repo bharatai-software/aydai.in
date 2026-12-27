@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowUpRight, Bot, Braces, Building2, ChartNoAxesCombined, Workflow, GraduationCap, Smartphone, Globe2, Database, WandSparkles, MessageSquareText } from 'lucide-react';
+import FAQSection from '../components/FAQSection';
 
 const services = [
   { icon: Workflow, type: 'CORE SERVICE', name: 'AI automation & workflows', text: 'Connect the tools your team already uses, reduce repetitive work and create dependable workflows for day-to-day operations.', bullets: ['Workflow discovery & process mapping', 'n8n and business-tool integrations', 'Lead, email and document automation'] },
@@ -13,6 +14,14 @@ const services = [
   { icon: MessageSquareText, type: 'LEARNING', name: 'Personal AI training', text: 'One-to-one guidance for learners and professionals who want a practical plan matched to their goals.', bullets: ['Beginner to advanced learning paths', 'Project and portfolio guidance', 'Career and business mentoring'] },
   { icon: Building2, type: 'ADVISORY', name: 'Business growth guidance', text: 'Identify opportunities to improve customer journeys and operations using software, automation and AI.', bullets: ['Digital transformation roadmap', 'Process and tool recommendations', 'Implementation planning'] },
   { icon: ChartNoAxesCombined, type: 'ADVISORY', name: 'Career and project guidance', text: 'Get structured direction on the skills, projects and next steps that can move your technology career forward.', bullets: ['Personalized learning direction', 'Project planning and feedback', 'Career readiness support'] },
+];
+
+const faqs = [
+  { question: 'What services does AYD AI provide?', answer: 'We work on AI automation, websites, apps, chatbots, business systems, digital marketing and practical AI training.' },
+  { question: 'Can you tailor a solution to my business?', answer: 'Yes. We first understand your goals and current workflow, then recommend a suitable scope, tools and next steps.' },
+  { question: 'How do I get a quote?', answer: 'Share your goals and requirements with us. We confirm the project scope and timeline before discussing a quote.' },
+  { question: 'Can you improve tools or systems we already use?', answer: 'Often, yes. We review your existing tools and integrations first to determine a practical and compatible approach.' },
+  { question: 'How do we get started?', answer: 'Use the project enquiry link to tell us what you want to build or improve, and our team will discuss the next step with you.' },
 ];
 
 export const metadata = { title: 'Services | AYD AI', description: 'AI automation, web development, app development, AI chatbots and digital transformation services from AYD AI.' };
@@ -33,5 +42,6 @@ export default function ServicesPage() {
       <div className="services-cards">{services.map((service, index) => { const Icon = service.icon; return <article className="studio-card" key={service.name}><div className="studio-card-top"><span className="studio-icon"><Icon size={21}/></span><span className="studio-type">{service.type}</span><span className="studio-number">{String(index + 1).padStart(2, '0')}</span></div><h3>{service.name}</h3><p>{service.text}</p><ul>{service.bullets.map(item => <li key={item}>{item}</li>)}</ul><a href={`https://wa.me/916202018140?text=${encodeURIComponent(`Hi AYD AI, I would like to discuss ${service.name}.`)}`}>Discuss this service <ArrowUpRight size={16}/></a></article> })}</div>
     </section>
     <section className="services-cta-band"><div><div className="services-kicker"><span/> HAVE A PROBLEM TO SOLVE?</div><h2>Let’s map the best<br/>way to build it.</h2><p>Tell us what’s slowing your team down or what you want to launch. We’ll help define a practical first step.</p></div><Link href="/chat" className="services-cta">Start a conversation <ArrowUpRight size={18}/></Link></section>
+    <FAQSection title="Questions about our services?" intro="Learn how we scope and deliver practical technology solutions." items={faqs}/>
   </div>;
 }

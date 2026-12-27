@@ -39,6 +39,7 @@ export default function Header(){
     <header className="header">
       <div className="nav wrap">
         <Link href="/" className="brand" onClick={()=>setPanel(null)}><Image src="/images/Ayd ai logo.png" alt="AYD AI" width={190} height={66}/></Link>
+        <Link href="/" className="header-home-link" onClick={()=>setPanel(null)}>Home</Link>
         <nav className="links" aria-label="Main navigation">
           <Link href="/#why-ai" onClick={()=>setPanel(null)}>Why AI <ArrowUpRight className="mobile-nav-arrow" size={16}/></Link>
           <div className="drop"><Link className="drop-trigger" href="/courses" onClick={()=>setPanel(null)}>Courses <ChevronDown size={16}/></Link><div className="menu">{courses.map(([n,u])=><Link key={u} href={u} onClick={()=>setPanel(null)}>{n}<ArrowUpRight size={15}/></Link>)}</div></div>

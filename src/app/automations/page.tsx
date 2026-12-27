@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowUpRight, Bot, CalendarClock, ChartNoAxesCombined, FileText, Headset, Megaphone, MessageCircle, PhoneCall, ShieldCheck, Sparkles, Workflow, Zap } from 'lucide-react';
+import FAQSection from '../components/FAQSection';
 
 const automations = [
   { icon: MessageCircle, group: 'CUSTOMER EXPERIENCE', title: 'WhatsApp AI support & booking bot', description: 'Answer common questions, qualify enquiries, collect booking details and hand complex conversations to a person.', impact: 'Faster responses · fewer repetitive chats' },
@@ -14,6 +15,14 @@ const automations = [
   { icon: Zap, group: 'BACK-OFFICE OPERATIONS', title: 'Operations alerts & daily briefings', description: 'Combine signals from CRM, inventory, support and finance tools into exception alerts and concise team briefings.', impact: 'Earlier visibility · quicker decisions' },
 ];
 
+const faqs = [
+  { question: 'What kind of work can be automated?', answer: 'Repetitive, well-defined tasks such as lead routing, document intake, customer support triage and routine follow-ups are common starting points.' },
+  { question: 'Does every automation need AI?', answer: 'No. We choose AI only when it helps; a straightforward rules-based workflow can be simpler and more reliable.' },
+  { question: 'Will people still review important decisions?', answer: 'Yes. Workflows can include human review and escalation for sensitive, uncertain or high-impact cases.' },
+  { question: 'How do you measure whether an automation helps?', answer: 'We agree on a baseline and practical measures—such as handling time, error rates or response speed—then review results during a pilot.' },
+  { question: 'Can automations connect to our current tools?', answer: 'Often they can. We assess your systems, integrations, data access and security requirements before recommending an approach.' },
+];
+
 export const metadata = { title: 'AI Automations | AYD AI', description: 'Explore practical AI automation opportunities for sales, support, marketing and business operations.' };
 
 export default function AutomationsPage() {
@@ -21,5 +30,6 @@ export default function AutomationsPage() {
     <section className="automation-hero"><div className="automation-hero-content"><div className="automation-eyebrow"><span/> AUTOMATION IDEAS FOR AMBITIOUS TEAMS</div><h1>Give routine work<br/><em>back to your people.</em></h1><p>Explore practical AI-assisted workflows that can help a company serve customers faster, reduce repetitive work and create room to grow.</p><div className="automation-hero-actions"><Link href="#automation-list" className="automation-primary">Explore 10 automations <ArrowUpRight size={17}/></Link><span><ShieldCheck size={16}/> Human review where it matters</span></div><div className="automation-hero-stats"><div><b>10</b><span>use-case blueprints</span></div><div><b>4</b><span>business areas</span></div><div><b>1</b><span>workflow at a time</span></div></div></div><div className="automation-orbit"><div className="automation-orbit-center"><Bot size={48}/><b>AI<br/>WORKFLOWS</b></div><span className="automation-orbit-chip chip-customer">CUSTOMERS</span><span className="automation-orbit-chip chip-sales">SALES</span><span className="automation-orbit-chip chip-ops">OPERATIONS</span></div></section>
     <section className="automation-list-section" id="automation-list"><div className="automation-list-heading"><div><div className="automation-eyebrow dark"><span/> START WITH A REAL BOTTLENECK</div><h2>10 ways to make<br/><em>work move better.</em></h2></div><p>These are starting points—not plug-and-play promises. The right workflow depends on your process, data, tools and customer needs.</p></div><div className="automation-grid">{automations.map((item, index) => { const Icon = item.icon; return <article className="automation-card" key={item.title}><div className="automation-card-top"><span className="automation-index">{String(index + 1).padStart(2, '0')}</span><span className="automation-icon"><Icon size={22}/></span><span className="automation-group">{item.group}</span></div><h3>{item.title}</h3><p>{item.description}</p><div className="automation-impact"><Zap size={14}/>{item.impact}</div></article> })}</div><div className="automation-disclaimer"><ShieldCheck size={18}/><p><b>Impact depends on the starting point.</b> “10×” or “100×” productivity is an ambition, not a guaranteed result. We map the workflow, define a measurable baseline and pilot safely before scaling.</p></div></section>
     <section className="automation-cta"><div><div className="automation-eyebrow"><span/> LET’S FIND YOUR FIRST WIN</div><h2>Which task should<br/>your team stop repeating?</h2><p>Share one repetitive process. We’ll help you explore whether AI, automation or a simpler software change is the right fit.</p></div><a href="https://wa.me/916202018140?text=Hi%20AYD%20AI%2C%20I%20want%20to%20explore%20an%20AI%20automation%20for%20my%20company.">Discuss an automation <ArrowUpRight size={18}/></a></section>
+    <FAQSection title="Questions about AI automation?" intro="Understand where automation can help, and how we approach safe, measurable pilots." items={faqs}/>
   </div>;
 }

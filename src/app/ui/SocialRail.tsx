@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { useState } from 'react';
-import { ChevronLeft, ChevronRight, Facebook, Instagram, Linkedin, Youtube } from 'lucide-react';
+import { ChevronDown, ChevronUp, Facebook, Instagram, Linkedin, Youtube } from 'lucide-react';
 
 const channels=[
   {label:'LinkedIn',href:'https://www.linkedin.com/',kind:'linkedin',icon:<Linkedin size={26}/>},
@@ -22,7 +22,7 @@ export default function SocialRail(){
         {channels.map(({label,href,kind,icon})=><a key={kind} className={`social-button ${kind}`} href={href} aria-label={label} title={label} target="_blank" rel="noreferrer" tabIndex={collapsed&&kind!=='facebook'?-1:0} aria-hidden={collapsed&&kind!=='facebook'}>{icon}</a>)}
       </div>
       <button className="social-rail-toggle" onClick={()=>setCollapsed(!collapsed)} aria-label={collapsed?'Expand social links':'Collapse social links'} aria-expanded={!collapsed}>
-        {collapsed?<ChevronLeft size={20} strokeWidth={3}/>:<ChevronRight size={20} strokeWidth={3}/>}
+        {collapsed?<ChevronUp size={20} strokeWidth={3}/>:<ChevronDown size={20} strokeWidth={3}/>}
       </button>
     </aside>
     <a className="social-button whatsapp social-whatsapp-float" href={whatsapp.href} aria-label={whatsapp.label} title={whatsapp.label} target="_blank" rel="noreferrer">{whatsapp.icon}</a>
