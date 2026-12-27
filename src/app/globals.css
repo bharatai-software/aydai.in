@@ -749,3 +749,45 @@ body{padding-bottom:64px;}
 @media(max-width:760px){
   .header-home-link{padding:6px 2px;font-size:10px;}
 }
+
+.header .brand img{width:260px;max-height:62px;}
+.header-home-icon{
+  display:grid;
+  width:36px;
+  height:36px;
+  flex:none;
+  place-items:center;
+  border-radius:10px;
+  color:#492d5a;
+  transition:background-color .18s,color .18s;
+}
+.header-home-icon:hover{background:#e9dfef;color:#7548a0;}
+.header-icon-button.notification-trigger,
+.header-icon-button.notification-trigger:hover,
+.header-icon-button.notification-trigger.is-open{
+  width:36px;
+  height:36px;
+  border:0;
+  border-radius:10px;
+  background:transparent;
+  color:#492d5a;
+  box-shadow:none;
+}
+.header-icon-button.notification-trigger:hover,
+.header-icon-button.notification-trigger.is-open{transform:none;color:#7548a0;}
+.notification-count{
+  top:-1px;
+  right:-1px;
+  min-width:0;
+  height:auto;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:#e11d48;
+  font-size:11px;
+}
+@media(max-width:760px){
+  .header .brand img{width:clamp(140px,47vw,184px);max-height:62px;}
+  .header-home-link{display:none;}
+}

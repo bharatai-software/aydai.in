@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState, type ChangeEvent } from 'react';
-import { ArrowUpRight, Bell, BookOpen, CalendarDays, ChevronDown, ChevronRight, CircleUserRound, GraduationCap, Mail, MapPin, Phone, Sparkles, Upload, X } from 'lucide-react';
+import { ArrowUpRight, Bell, BookOpen, CalendarDays, ChevronDown, ChevronRight, CircleUserRound, GraduationCap, House, Mail, MapPin, Phone, Sparkles, Upload, X } from 'lucide-react';
 
 const courses=[['AI Automation Engineer','/courses/ai-automation-engineer'],['Professional AI Engineer','/courses/professional-ai-engineer'],['AI Full Stack Engineer','/courses/ai-full-stack-engineer']];
 const services=['Website Development','App Development','AI Chatbot Development','Meta Ads','Google Ads','Social Media Management','CRM Setup','AI Corporate Training','AI 1-to-1 Training','Business Growth Guidance','Career Guidance'];
@@ -50,8 +50,9 @@ export default function Header(){
           <Link className="button small" href="/#courses" onClick={()=>setPanel(null)}>Enroll Now <ArrowUpRight size={16}/></Link>
         </nav>
         <div className="header-actions">
+          <Link href="/" className="header-home-icon" onClick={()=>setPanel(null)} aria-label="Home" title="Home"><House size={20}/></Link>
           <button className={`header-icon-button notification-trigger${panel==='notifications'?' is-open':''}`} onClick={()=>setPanel(panel==='notifications'?null:'notifications')} aria-label="Open notifications" aria-haspopup="dialog" aria-expanded={panel==='notifications'}>
-            <Bell size={20}/><span className="notification-count">4</span>
+            <Bell size={20}/><span className="notification-count">3</span>
           </button>
           <button className={`profile-trigger${panel==='account'?' is-open':''}`} onClick={()=>setPanel(panel==='account'?null:'account')} aria-label="Open account details" aria-haspopup="dialog" aria-expanded={panel==='account'}>
             <Image src={avatar} alt="Ankit Yadav" width={42} height={42} unoptimized/>
