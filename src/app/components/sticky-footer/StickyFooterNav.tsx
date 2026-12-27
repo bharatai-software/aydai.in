@@ -7,12 +7,12 @@ import { usePathname, useRouter } from 'next/navigation';
 import { BookOpen, BriefcaseBusiness, CircleHelp, House, Sparkles, Workflow } from 'lucide-react';
 
 const sections = [
-  { key: 'home', label: 'Home', href: '/', icon: <House size={19}/>, color: '#f037bd' },
-  { key: 'why-ai', label: 'Why AI', href: '/#why-ai', icon: <Sparkles size={19}/>, color: '#55dde5' },
-  { key: 'services', label: 'Services', href: '/services', icon: <BriefcaseBusiness size={19}/>, color: '#26ae7e' },
+  { key: 'home', label: 'Home', href: '/', icon: <House size={19}/>, color: '#c32a8e' },
+  { key: 'why-ai', label: 'Why AI', href: '/#why-ai', icon: <Sparkles size={19}/>, color: '#16899b' },
+  { key: 'services', label: 'Services', href: '/services', icon: <BriefcaseBusiness size={19}/>, color: '#17835f' },
   { key: 'courses', label: 'Courses', href: '/courses', icon: <BookOpen size={19}/>, color: '#7138b9' },
-  { key: 'automations', label: 'Automations', href: '/automations', icon: <Workflow size={19}/>, color: '#ffc247' },
-  { key: 'chat', label: 'Chat', href: '/chat', image: true, color: '#cbb3ff' },
+  { key: 'automations', label: 'Automations', href: '/automations', icon: <Workflow size={19}/>, color: '#9b6500' },
+  { key: 'chat', label: 'Chat', href: '/chat', image: true, color: '#7950ad' },
   { key: 'faqs', label: 'FAQs', href: '/#faq', icon: <CircleHelp size={19}/>, color: '#6e2db8' },
 ];
 

@@ -593,12 +593,34 @@ body:has(.chat-app){background:#212121;color:#ececec;padding-bottom:0}body:has(.
   .mobilebar .nav-orbit-label,.mobilebar .nav-orbit-item.is-active .nav-orbit-label{color:var(--node-color);text-shadow:0 2px 4px #08030d;}
 }
 
-/* Keep only the social glyphs inside a narrow shared rail and dock WhatsApp beneath it. */
-.social-rail{top:auto;right:0;bottom:calc(162px + env(safe-area-inset-bottom));transform:none;gap:0;width:max-content;padding:4px 2px;border-radius:12px 0 0 12px;}
-.social-rail-items{gap:3px;}
-.social-rail .social-button{width:38px;height:38px;border:0;background:transparent;box-shadow:none;border-radius:0;color:#272236;}
-.social-rail .social-button:hover{transform:scale(1.08);background:transparent;box-shadow:none;filter:drop-shadow(0 2px 4px #37204425);}
+/* Pearl-plum app chrome keeps every destination accent readable. */
+.header{background:#f1eaf4;border-bottom:1px solid #d9cce2;box-shadow:0 8px 28px #2d163b1c;color:#2a1934;}
+.header .links>a,.header .drop-trigger{color:#392447;}
+.header .links>a:hover,.header .drop:hover>.drop-trigger{color:#7548a0;}
+.header .nav-phone{color:#735f80;}
+.header-icon-button,.profile-trigger{border-color:#d9cce2;background:linear-gradient(145deg,#fff,#e9dfef);color:#492d5a;box-shadow:inset 0 1px #fff,0 5px 14px #4526551c;}
+.header-icon-button:hover,.profile-trigger:hover,.header-icon-button.is-open,.profile-trigger.is-open{border-color:#bda8c9;box-shadow:inset 0 1px #fff,0 8px 20px #45265530;}
+.notification-count{border-color:#f1eaf4;}
+.profile-trigger-chevron{border-color:#f1eaf4;}
+@media(max-width:760px){
+  .mobilebar .nav-orbit{border:0!important;border-radius:0;background:linear-gradient(160deg,#f8f4fa 0%,#f1eaf4 52%,#e9dfee 100%);box-shadow:0 -12px 32px #3017412b,inset 0 1px #fff,inset 0 3px 18px #ffffff80,inset 0 -2px #d6c8df;}
+  .mobilebar .nav-orbit:before{inset:0 0 auto;height:42%;border-radius:0;background:linear-gradient(180deg,#ffffffab,transparent);}
+  .mobilebar .nav-orbit-item .nav-orbit-circle{border:0!important;background:var(--node-color);color:#fff;box-shadow:inset 0 2px 4px #ffffff88,inset 0 -5px 10px #28183b45,0 5px 12px #31183d26,0 0 13px color-mix(in srgb,var(--node-color) 25%,transparent);}
+  .mobilebar .nav-orbit-item.is-active .nav-orbit-circle{border:0!important;background:var(--node-color);box-shadow:inset 0 3px 5px #ffffffa6,inset 0 -8px 13px #27173755,0 13px 25px #33204142,0 0 28px color-mix(in srgb,var(--node-color) 35%,transparent);}
+  .mobilebar .nav-orbit-item .nav-orbit-label,.mobilebar .nav-orbit-item.is-active .nav-orbit-label{color:var(--node-color)!important;text-shadow:0 1px 3px #fff;}
+}
+
+/* A compact horizontal social dock, with native network colors and detached WhatsApp. */
+.social-rail{top:auto;right:0;bottom:calc(162px + env(safe-area-inset-bottom));transform:none;display:flex;flex-direction:row;align-items:center;gap:0;width:max-content;height:auto;padding:14px 6px;border-radius:16px 0 0 16px;background:#f1eaf4;border:1px solid #d9cce2;border-right:0;box-shadow:0 14px 36px #2d163b26,inset 0 1px #fff;backdrop-filter:blur(18px);}
+.social-rail-items{display:flex;flex-direction:row;align-items:center;gap:5px;}
+.social-rail .social-button{display:grid;width:44px;height:44px;place-items:center;border:0;border-radius:0;background:transparent;box-shadow:none;}
+.social-rail .social-button:hover{transform:translateY(-2px) scale(1.06);border:0;background:transparent;box-shadow:none;filter:drop-shadow(0 3px 5px #25122f25);}
+.social-rail .social-button.linkedin{color:#0a66c2;}
+.social-rail .social-button.x{color:#111;}
+.social-rail .social-button.youtube{color:#ff0033;}
+.social-rail .social-button.instagram{color:#e1306c;}
+.social-rail .social-button.facebook{color:#1877f2;}
 .social-rail.is-collapsed{transform:translateX(calc(100% - 12px));}
-.social-rail-toggle{left:-16px;width:16px;height:32px;border-radius:0;background:#111019;}
+.social-rail-toggle{left:-22px;width:22px;height:38px;border:1px solid #d5c6df;border-right:0;border-radius:10px 0 0 10px;background:linear-gradient(145deg,#523765,#39244c);color:#fff;box-shadow:-4px 5px 13px #2b15382e,inset 0 1px #ffffff50;}
 .social-whatsapp-float{right:10px;bottom:calc(98px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:17px;}
-.social-button.social-whatsapp-float img{width:34px;height:34px;object-fit:contain;}
+.social-button.social-whatsapp-float img{width:35px;height:35px;object-fit:contain;filter:brightness(0) invert(1);}
