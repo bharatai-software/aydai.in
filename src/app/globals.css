@@ -628,8 +628,8 @@ body{padding-bottom:64px;}
 /* Vertical social rail fixed to the right; collapse to a Facebook shortcut. */
 .social-rail{top:50%;right:0;bottom:auto;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:0;width:max-content;height:auto;padding:7px 5px;border:1px solid #d9cce2;border-right:0;border-radius:16px 0 0 16px;background:#f1eaf480;box-shadow:0 14px 36px #2d163b26,inset 0 1px #fff;backdrop-filter:blur(18px);transition:transform .32s cubic-bezier(.2,.75,.2,1);}
 .social-rail-items{display:flex;flex-direction:column;align-items:center;gap:2px;}
-.social-rail .social-button{display:grid;width:40px;height:40px;place-items:center;border:0;border-radius:0;background:transparent;box-shadow:none;}
-.social-rail .social-button:hover{transform:translateX(-2px) scale(1.06);border:0;background:transparent;box-shadow:none;filter:drop-shadow(0 3px 5px #25122f25);}
+.social-rail .social-button{display:grid;width:40px;height:40px;place-items:center;border:0;border-radius:0;background:#fff;box-shadow:none;}
+.social-rail .social-button:hover{transform:translateX(-2px) scale(1.06);border:0;background:#fff;box-shadow:none;filter:drop-shadow(0 3px 5px #25122f25);}
 .social-rail .social-button.linkedin{color:#0a66c2;}
 .social-rail .social-button.x{color:#111;}
 .social-rail .social-button.youtube{color:#ff0033;}
