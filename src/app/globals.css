@@ -553,7 +553,7 @@ body:has(.chat-app){background:#212121;color:#ececec;padding-bottom:0}body:has(.
 .notification-card small{color:#937fa1;font:8px 'DM Mono',monospace}
 .notifications-done{width:100%;margin-top:12px;padding:11px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff0a;color:#fff;font:700 11px Manrope,Arial,sans-serif;cursor:pointer}
 .notifications-done:hover{background:#ffffff16}
-.social-rail{z-index:36;right:0;display:flex;align-items:center;gap:0;padding:7px;border:1px solid #ffffffab;border-radius:14px 0 0 14px;background:linear-gradient(145deg,#fffefa80,#ede8f280);box-shadow:0 14px 40px #07030d62,inset 0 1px #fff;backdrop-filter:blur(18px);transition:transform .32s cubic-bezier(.2,.75,.2,1)}
+.social-rail{z-index:36;right:0;display:flex;align-items:center;gap:0;padding:7px;border:1px solid #ffffffab;border-radius:14px 0 0 14px;background:linear-gradient(145deg,#fffefa33,#ede8f233);box-shadow:0 14px 40px #07030d62,inset 0 1px #fff;backdrop-filter:blur(18px);transition:transform .32s cubic-bezier(.2,.75,.2,1)}
 .social-rail-items{display:flex;flex-direction:column;gap:7px;transition:opacity .2s}
 .social-rail.is-collapsed{transform:translate(calc(100% - 12px),-50%)}
 .social-rail.is-collapsed .social-rail-items{opacity:0;pointer-events:none}
@@ -626,10 +626,10 @@ body:has(.chat-app){background:#212121;color:#ececec;padding-bottom:0}body:has(.
 body{padding-bottom:64px;}
 
 /* Vertical social rail fixed to the right; collapse to a Facebook shortcut. */
-.social-rail{top:50%;right:0;bottom:auto;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:0;width:max-content;height:auto;padding:7px 5px;border:1px solid #d9cce2;border-right:0;border-radius:16px 0 0 16px;background:#f1eaf480;box-shadow:0 14px 36px #2d163b26,inset 0 1px #fff;backdrop-filter:blur(18px);transition:transform .32s cubic-bezier(.2,.75,.2,1);}
+.social-rail{top:50%;right:0;bottom:auto;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:0;width:max-content;height:auto;padding:7px 2px;border:1px solid #d9cce2;border-right:0;border-radius:16px 0 0 16px;background:#f1eaf433;box-shadow:0 14px 36px #2d163b26,inset 0 1px #fff;backdrop-filter:blur(18px);transition:transform .32s cubic-bezier(.2,.75,.2,1);}
 .social-rail-items{display:flex;flex-direction:column;align-items:center;gap:2px;}
-.social-rail .social-button{display:grid;width:40px;height:40px;place-items:center;border:0;border-radius:0;background:#fff;box-shadow:none;}
-.social-rail .social-button:hover{transform:translateX(-2px) scale(1.06);border:0;background:#fff;box-shadow:none;filter:drop-shadow(0 3px 5px #25122f25);}
+.social-rail .social-button{display:grid;width:40px;height:40px;place-items:center;border:0;border-radius:0;background:transparent;box-shadow:none;}
+.social-rail .social-button:hover{transform:translateX(-2px) scale(1.06);border:0;background:transparent;box-shadow:none;filter:drop-shadow(0 3px 5px #25122f25);}
 .social-rail .social-button.linkedin{color:#0a66c2;}
 .social-rail .social-button.x{color:#111;}
 .social-rail .social-button.youtube{color:#ff0033;}
@@ -710,7 +710,7 @@ body{padding-bottom:64px;}
   border-radius:10px 10px 0 0;
 }
 .social-whatsapp-float{
-  right:2px;
+  right:4px;
   isolation:isolate;
 }
 .social-whatsapp-float img{position:relative;z-index:1;}
@@ -730,7 +730,7 @@ body{padding-bottom:64px;}
   75%,100%{transform:scale(1.48);opacity:0;}
 }
 @media(max-width:760px){
-  .social-whatsapp-float{right:2px;}
+  .social-whatsapp-float{right:4px;}
 }
 @media(prefers-reduced-motion:reduce){
   .social-whatsapp-float::before,.social-whatsapp-float::after{animation:none;opacity:.45;}
