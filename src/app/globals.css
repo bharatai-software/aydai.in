@@ -683,7 +683,7 @@ body{padding-bottom:64px;}
   text-shadow:0 1px 3px #fff;
 }
 @media(max-width:760px){
-  .mobilebar .nav-orbit-item.is-active{top:-26px!important;}
+  .mobilebar .nav-orbit-item.is-active{top:-32px!important;}
 }
 
 /* Keep the social rail directly above WhatsApp, with Facebook visible when collapsed. */
@@ -797,3 +797,97 @@ body{padding-bottom:64px;}
 @media(max-width:380px){
   .header .brand img{width:clamp(120px,38vw,145px);max-height:58px;}
 }
+
+/* Blush header and high-contrast pink section dock. */
+.header{
+  background:linear-gradient(110deg,#fff0f6,#fbd5e6);
+  border-bottom:1px solid #f2a9c7;
+  box-shadow:0 5px 24px #8f17431c;
+  color:#4a1230;
+}
+.header .links>a,.header .drop-trigger,.header .nav-phone{color:#4a1230;}
+.header .links>a:hover,.header .drop:hover>.drop-trigger{color:#a31355;}
+.header .menu{
+  background:#fff5fa;
+  border-color:#f1b2ce;
+  color:#4a1230;
+}
+.header .menu a{color:#4a1230;}
+.header .menu a:hover{background:#f8d7e7;color:#8f174b;}
+.header-home-icon{color:#7b1744;}
+.header-home-icon:hover{background:#f3bfd5;color:#66113a;}
+.header-icon-button.notification-trigger,
+.header-icon-button.notification-trigger:hover,
+.header-icon-button.notification-trigger.is-open{color:#7b1744;}
+.header-icon-button.notification-trigger:hover,
+.header-icon-button.notification-trigger.is-open{color:#a31355;}
+.notification-count{color:#c1123f;}
+.profile-trigger{
+  border-color:#e9a9c4;
+  background:linear-gradient(145deg,#fff7fb,#f4d8e6);
+  color:#5b1838;
+  box-shadow:inset 0 1px #fff,0 5px 14px #7b17441c;
+}
+.profile-trigger:hover,.profile-trigger.is-open{
+  border-color:#d878a1;
+  box-shadow:inset 0 1px #fff,0 8px 20px #7b17442e;
+}
+.profile-trigger-chevron{border-color:#fff0f6;background:#a31355;color:#fff;}
+@media(max-width:760px){
+  .header .links,.header .links.open{background:#fff5fa;}
+  .header .links>a:not(.button),.header .drop>button{
+    border-color:#f0c2d6;
+    background:#fffafd;
+    color:#4a1230;
+  }
+  .header .links .menu{background:#fce8f1;border-color:#f0c2d6;}
+  .header .links .menu a{color:#4a1230;}
+}
+.mobilebar{
+  background:linear-gradient(110deg,#e22594,#ec2b9a 55%,#d82cad);
+  border-color:#ff8fce;
+  border-top-color:transparent;
+  box-shadow:0 -8px 28px #ae177a55,inset 0 1px #ff8fce;
+  color:#fff;
+}
+.mobilebar .nav-orbit{background:transparent;box-shadow:none;}
+.mobilebar .nav-orbit:before{background:linear-gradient(180deg,#ffffff1c,transparent);}
+.mobilebar .nav-orbit-label,
+.mobilebar .nav-orbit-item .nav-orbit-label,
+.mobilebar .nav-orbit-item.is-active .nav-orbit-label{
+  color:#fff!important;
+  text-shadow:0 1px 3px #6f123f;
+}
+@media(max-width:760px){
+  .mobilebar .nav-orbit-item.is-active .nav-orbit-label{font-size:14px;}
+}
+@media(max-width:340px){
+  .mobilebar .nav-orbit-item.is-active .nav-orbit-label{font-size:12.6px;}
+}
+.header-home-icon{transform:translateX(6px);}
+.header-home-icon svg{width:31px;height:31px;}
+.header-icon-button.notification-trigger,
+.header-icon-button.notification-trigger:hover,
+.header-icon-button.notification-trigger.is-open{transform:translateX(3px);}
+.header-icon-button.notification-trigger>svg{width:25px;height:25px;}
+.mobilebar .nav-orbit-item[aria-current="page"]{
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+.mobilebar::before{
+  content:"";
+  position:absolute;
+  z-index:1;
+  top:-36px;
+  left:50%;
+  width:72px;
+  height:36px;
+  transform:translateX(-50%);
+  border:1px solid #ff8fce;
+  border-bottom:0;
+  border-radius:50% 50% 0 0 / 100% 100% 0 0;
+  background:#ec2b9a;
+  pointer-events:none;
+}
+.mobilebar .nav-orbit{position:relative;z-index:2;}
