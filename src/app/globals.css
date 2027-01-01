@@ -711,6 +711,7 @@ body{padding-bottom:64px;}
 }
 .social-whatsapp-float{
   right:4px;
+  bottom:calc(95px + env(safe-area-inset-bottom));
   isolation:isolate;
 }
 .social-whatsapp-float img{position:relative;z-index:1;}
@@ -930,10 +931,8 @@ body{padding-bottom:64px;}
   border:1px solid transparent;
   border-bottom:0;
   border-radius:50% 50% 0 0 / 100% 100% 0 0;
-  background:
-    linear-gradient(#ec2b9a,#ec2b9a) padding-box,
-    linear-gradient(100deg,#ff43d1,#ffd83d 48%,#ff8738 68%,#ff43d1) border-box;
-  filter:drop-shadow(0 0 5px #ff43d1b3) drop-shadow(0 0 8px #ffd83d80);
+  background:radial-gradient(ellipse at 36% 28%,#fffef1 0 5%,#fff17a 15%,#ffd237 40%,#ff9132 72%,#ee4a63 100%);
+  filter:drop-shadow(0 0 4px #ffe65a) drop-shadow(0 0 9px #ff9a2c9c);
   pointer-events:none;
 }
 .mobilebar .nav-orbit{position:relative;z-index:2;}

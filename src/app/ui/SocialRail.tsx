@@ -15,7 +15,7 @@ const channels=[
 const whatsapp={label:'WhatsApp',href:'https://wa.me/916202018140',icon:<Image src="/images/WhatsApp logo.png" alt="" width={35} height={35}/>};
 
 export default function SocialRail(){
-  const [collapsed,setCollapsed]=useState(false);
+  const [collapsed,setCollapsed]=useState(true);
   return <>
     <aside className={`social-rail${collapsed?' is-collapsed':''}`} aria-label="Social links">
       <div className="social-rail-items">
