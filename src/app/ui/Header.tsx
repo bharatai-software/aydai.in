@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState, type ChangeEvent } from 'react';
-import { ArrowUpRight, Bell, BookOpen, CalendarDays, ChevronDown, ChevronRight, CircleUserRound, GraduationCap, House, Mail, MapPin, Menu, Phone, Sparkles, Upload, X } from 'lucide-react';
+import { ArrowUpRight, Bell, BookOpen, CalendarDays, ChevronDown, CircleUserRound, GraduationCap, Mail, MapPin, Menu, Phone, Sparkles, Upload, X } from 'lucide-react';
 import FooterMenuContent from './Footer';
 
 const courses=[['AI Automation Engineer','/courses/ai-automation-engineer'],['Professional AI Engineer','/courses/professional-ai-engineer'],['AI Full Stack Engineer','/courses/ai-full-stack-engineer']];
@@ -15,7 +15,7 @@ const notifications=[
   {icon:CircleUserRound,title:'Profile setup',body:'Sign-in and profile saving will be enabled with account setup.',tone:'green'},
 ];
 const slug=(s:string)=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');
-const sampleAvatar='/images/Orange AYD AI Founder.png';
+const sampleAvatar='/images/account-avatar-sample.jpg';
 
 export default function Header(){
   const [panel,setPanel]=useState<'menu'|'account'|'notifications'|null>(null);
@@ -60,13 +60,11 @@ export default function Header(){
         </nav>
         <div className="header-actions">
           <a className="header-whatsapp-cta" href="https://wa.me/916202018140" aria-label="Talk on WhatsApp" title="Talk on WhatsApp" target="_blank" rel="noreferrer"><Image src="/images/WhatsApp logo.png" alt="" width={18} height={18}/><span>WhatsApp</span></a>
-          <Link href="/" className="header-home-icon" onClick={()=>setPanel(null)} aria-label="Home" title="Home"><House size={20}/></Link>
           <button className={`header-icon-button notification-trigger${panel==='notifications'?' is-open':''}`} onClick={()=>setPanel(panel==='notifications'?null:'notifications')} aria-label="Open notifications" aria-haspopup="dialog" aria-expanded={panel==='notifications'}>
             <Bell size={20}/><span className="notification-count">3</span>
           </button>
           <button className={`profile-trigger${panel==='account'?' is-open':''}`} onClick={()=>setPanel(panel==='account'?null:'account')} aria-label="Open account details" aria-haspopup="dialog" aria-expanded={panel==='account'}>
-            <Image src={avatar} alt="Ankit Yadav" width={42} height={42} unoptimized/>
-            <span className="profile-trigger-chevron"><ChevronRight size={13}/></span>
+            <Image src={avatar} alt="" width={40} height={40} unoptimized/>
           </button>
         </div>
       </div>
