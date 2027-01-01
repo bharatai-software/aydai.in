@@ -3,7 +3,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState, type ChangeEvent } from 'react';
-import { ArrowUpRight, Bell, BookOpen, CalendarDays, ChevronDown, ChevronRight, CircleUserRound, GraduationCap, House, Mail, MapPin, Phone, Sparkles, Upload, X } from 'lucide-react';
+import { ArrowUpRight, Bell, BookOpen, CalendarDays, ChevronDown, ChevronRight, CircleUserRound, GraduationCap, House, Mail, MapPin, Menu, Phone, Sparkles, Upload, X } from 'lucide-react';
+import FooterMenuContent from './Footer';
 
 const courses=[['AI Automation Engineer','/courses/ai-automation-engineer'],['Professional AI Engineer','/courses/professional-ai-engineer'],['AI Full Stack Engineer','/courses/ai-full-stack-engineer']];
 const services=['Website Development','App Development','AI Chatbot Development','Meta Ads','Google Ads','Social Media Management','CRM Setup','AI Corporate Training','AI 1-to-1 Training','Business Growth Guidance','Career Guidance'];
@@ -17,7 +18,7 @@ const slug=(s:string)=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'
 const sampleAvatar='/images/Orange AYD AI Founder.png';
 
 export default function Header(){
-  const [panel,setPanel]=useState<'account'|'notifications'|null>(null);
+  const [panel,setPanel]=useState<'menu'|'account'|'notifications'|null>(null);
   const [avatar,setAvatar]=useState(sampleAvatar);
   useEffect(()=>{
     if(!panel)return;
@@ -38,6 +39,14 @@ export default function Header(){
   return <>
     <header className="header">
       <div className="nav wrap">
+        <button
+          className="header-home-icon header-menu-trigger"
+          type="button"
+          onClick={()=>setPanel(panel==='menu'?null:'menu')}
+          aria-label={panel==='menu'?'Close website menu':'Open website menu'}
+          aria-expanded={panel==='menu'}
+          aria-controls="site-menu-drawer"
+        ><Menu size={26}/></button>
         <Link href="/" className="brand" onClick={()=>setPanel(null)}><Image src="/images/Ayd ai logo.png" alt="AYD AI" width={190} height={66}/></Link>
         <Link href="/" className="header-home-link" onClick={()=>setPanel(null)}>Home</Link>
         <nav className="links" aria-label="Main navigation">
@@ -62,7 +71,14 @@ export default function Header(){
       </div>
     </header>
 
-    {panel&&<div className="header-panel-layer">
+    {panel==='menu'&&<div className="site-menu-layer">
+      <button className="site-menu-scrim" onClick={()=>setPanel(null)} aria-label="Close website menu"/>
+      <section id="site-menu-drawer" className="site-menu-drawer" role="dialog" aria-modal="true" aria-label="Website menu">
+        <FooterMenuContent onNavigate={()=>setPanel(null)}/>
+      </section>
+    </div>}
+
+    {(panel==='account'||panel==='notifications')&&<div className="header-panel-layer">
       <button className="header-panel-scrim" onClick={()=>setPanel(null)} aria-label="Close panel"/>
       {panel==='account'?<section className="account-panel" role="dialog" aria-modal="true" aria-labelledby="account-panel-title">
         <div className="panel-heading"><div><span className="panel-kicker">AYD AI · YOUR SPACE</span><h2 id="account-panel-title">Account</h2></div><button className="panel-close" onClick={()=>setPanel(null)} aria-label="Close account panel"><X size={19}/></button></div>
