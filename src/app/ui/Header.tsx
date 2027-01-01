@@ -59,6 +59,7 @@ export default function Header(){
           <Link className="button small" href="/#courses" onClick={()=>setPanel(null)}>Enroll Now <ArrowUpRight size={16}/></Link>
         </nav>
         <div className="header-actions">
+          <a className="header-whatsapp-cta" href="https://wa.me/916202018140" aria-label="Talk on WhatsApp" title="Talk on WhatsApp" target="_blank" rel="noreferrer"><Image src="/images/WhatsApp logo.png" alt="" width={18} height={18}/><span>WhatsApp</span></a>
           <Link href="/" className="header-home-icon" onClick={()=>setPanel(null)} aria-label="Home" title="Home"><House size={20}/></Link>
           <button className={`header-icon-button notification-trigger${panel==='notifications'?' is-open':''}`} onClick={()=>setPanel(panel==='notifications'?null:'notifications')} aria-label="Open notifications" aria-haspopup="dialog" aria-expanded={panel==='notifications'}>
             <Bell size={20}/><span className="notification-count">3</span>
